@@ -39,18 +39,17 @@ In order to achieve all requirements, a server client architecture is proposed, 
 Clients may send _request_ messages, specifying what they want to get sent (from sender, types, other filters). The server will then send each received message to all clients who have standing requests for that kind of message, either just future messages or all after a given message id.
 The server should aim to deliver messages of high priorities at close to real time.
 
-The network component should be handled as HTTP requests, such that clients can easily be implemented in other languages or even as shell scripts. 
-Alternatively, the network component can be designed to use TCP sockets for more fine grained client monitoriung and possibly lower latencies, at the cost of increased compexity and less flexibility. Additionally this could improve the overall performance due to lower overhead. Due to the overall small scope of the accelerator this does no seem needed at this time.
+The network component should be handled as TCP sockets such that clients can easily be implemented in other languages or even as shell scripts. 
 
-Using HTTP Getting and Posting instead of some custom network protocol ensures that the client libraries only perform string packing from more convenivent arguments but no complex tasts. This will ensure that it may be easily swapped out if needed. Thus the vast majority of concentrated complexity will lie in the server implementation. All implementations of software modules should only ever interact with the client library, thus can be swapped out or updated independently and do not need to perform any complex networking.
+Using strings over TCP ensures that the client libraries only perform string packing from more convenivent arguments but no complex tasts. This will ensure that it may be easily swapped out if needed. Thus the vast majority of concentrated complexity will lie in the server implementation. All implementations of software modules should only ever interact with the client library, thus can be swapped out or updated independently and do not need to perform any complex networking.
 
-The client libraries should be provided as as pure python libraries and C libraries. If greater simplicity may be achieved by wrapping a c library in python, that option ust be considered. 
+The client libraries should be provided as as pure python libraries and C libraries. If greater simplicity may be achieved by wrapping a c library in python, that option must be considered. 
 This library should provide a minimal number of functions. The needed functionality can be implemented with only the following functions:
 
-config_runtime(client_name: str, server_ip: str, device_name:str | None = None) -> None
+config_runtime(client_name: str, server_ip: str) -> None
 
-send_data(data: str, message_type: str="data", topic: str="",  priority: int=0) -> status_code
+send_data(data: str, message_type: str="data") -> status_code
 
-request_data(filter_from, filter_type="", filter_device_name="", min_msg_id: int=-1, timeout_secs=-1) -> str | None
+request_data(filter_from, filter_type="", filter_device_name="", min_msg_id: int=0) -> dict | None
 
-This would implement the needed functionality while focusing on reducing complexity as much as possible, using only parts of the C and python std libraries with external dependencies. The languages to implement this should be python for the client side library and C for the server program. This complies with the requirements set out before for languages as these offer sufficient performance with the server programs C being very longterm stable, with established and well supported infrastructure and clear standards. Using python for the client library is a tradeoff. In this case it significantly reduces complexity and allows for this to be extremly simple to write while all features needed have been supported and unchanged for a long time in python. Should any part become deprecated in the future, an alternate client library, written in another language, can be swapped out without any other components needing to change.
+This would implement the needed functionality while focusing on reducing complexity as much as possible, using only parts of the rust and python std libraries with external dependencies. The languages to implement this should be python for the client side library and std for the server program. This complies with the requirements set out before for languages as these offer sufficient performance with the server programs rust being longterm stable, with established and well supported infrastructure and clear standards. Using python for the client library is a tradeoff. In this case it significantly reduces complexity and allows for this to be extremly simple to write while all features needed have been supported and unchanged for a long time in python. Should any part become deprecated in the future, an alternate client library, written in another language, can be swapped out without any other components needing to change.
