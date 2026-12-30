@@ -12,7 +12,8 @@ if __name__ == "__main__":
     # check if sequential sends can get requested correctly
     # uplink.send_message("start", "data")
     last_id = 0
+    print("validation 1e5 messages that get send and requested")
     for i in range(int(1e5)):
         uplink.send_message(str(i), "data")
-        msg = uplink_b.request("test_prog", "data", retry=10)
+        msg = uplink_b.request("test_prog", "data", retry=0)
         assert int(msg["content"]) == i
