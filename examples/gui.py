@@ -59,9 +59,9 @@ class ppl_gui:
 
             elif config[elem]["type"] == "display":
                 conf = config[elem]
-                rect = self.current_rect()
+                rect = self.current_rect_wide()
                 widget_axis = self.fig.add_axes(rect)
-                widget = widgets.TextBox(widget_axis, "display:")
+                widget = widgets.TextBox(widget_axis, "")
                 widget.set_val("no value yet")
                 widget.set_active(False)
                 self.widgets += [widget_handler(widget_axis, widget)]
@@ -105,7 +105,6 @@ class ppl_gui:
 
     def stop(self, _, __):
         self.running = False
-            
                 
 
 if __name__ == "__main__":
