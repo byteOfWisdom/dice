@@ -1,0 +1,14 @@
+[gui]
+elements = ["test_button", "other_button"]
+
+
+[test_button]
+type = "button"
+name = "test button"
+command = "test button was pressed"
+
+
+[other_button]
+type = "button"
+name = "other button"
+command = "other button was pressed"
