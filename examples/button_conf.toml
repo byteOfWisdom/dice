@@ -1,5 +1,5 @@
 [gui]
-elements = ["test_button", "other_button"]
+elements = ["test_button", "other_button", "ping_display"]
 
 
 [test_button]
@@ -12,3 +12,9 @@ command = "test button was pressed"
 type = "button"
 name = "other button"
 command = "other button was pressed"
+
+
+[ping_display]
+type = "display"
+mtype = "data"
+from = "*_ping"
